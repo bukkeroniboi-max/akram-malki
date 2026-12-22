@@ -14,80 +14,80 @@ window.work = [
     "cover": "2.jpg"
   },
   {
-    "name": "Rockoutli",
-    "title": "Gartic Phone",
+    "name": "Akram Malki",
+    "title": "Labubu",
     "tag": "Thumbnails",
-    "file": "8.jpg",
-    "cover": "8.jpg"
-  },
-  {
-    "name": "ZayGentry",
-    "title": "Dallas Park Takeover",
-    "tag": "Flyers",
-    "file": "19.jpg",
-    "cover": "19.jpg"
-  },
-  {
-    "name": "NUTRONS 125",
-    "title": "DCMP • Smells Like Teen Spirit",
-    "tag": "Robotics",
-    "file": "3.mp4",
-    "cover": "3.jpg"
-  },
-  {
-    "name": "Rockoutli",
-    "title": "Confessions",
-    "tag": "Thumbnails",
-    "file": "6.jpg",
-    "cover": "6.jpg"
-  },
-  {
-    "name": "ZayGentry",
-    "title": "Content group",
-    "tag": "Flyers",
-    "file": "20.jpg",
-    "cover": "20.jpg"
-  },
-  {
-    "name": "Rockoutli",
-    "title": "Kai Cenat challenge",
-    "tag": "Thumbnails",
-    "file": "7.jpg",
-    "cover": "7.jpg"
-  },
-  {
-    "name": "NUTRONS 125",
-    "title": "Competition cut",
-    "tag": "Robotics",
-    "file": "4.mp4",
-    "cover": "4.jpg"
-  },
-  {
-    "name": "ZayGentry",
-    "title": "Park Takeover • Solo",
-    "tag": "Flyers",
-    "file": "10.jpg",
-    "cover": "10.jpg"
+    "file": "ad1.jpeg",
+    "cover": "ad1.jpeg"
   },
   {
     "name": "Rockoutli",
     "title": "One Question Go",
     "tag": "Thumbnails",
-    "file": "9.jpg",
-    "cover": "9.jpg"
+    "file": "ad2.png",
+    "cover": "ad2.png"
   },
   {
-    "name": "NUTRONS 125",
-    "title": "VHS",
-    "tag": "Robotics",
-    "file": "5.mp4",
-    "cover": "5.jpg"
+    "name": "Rockoutli",
+    "title": "Gartic Phone",
+    "tag": "Thumbnails",
+    "file": "ad3.jpeg",
+    "cover": "ad3.jpeg"
   },
   {
-    "name": "6328",
-    "title": "Chrome • 3D motion study",
-    "tag": "Motion",
-    "file": "16.mp4",
-    "cover": "16.jpg"
+    "name": "Rockoutli",
+    "title": "Kai Cenat challenge",
+    "tag": "Thumbnails",
+    "file": "ad4.jpeg",
+    "cover": "ad4.jpeg"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Firelight",
+    "tag": "Thumbnails",
+    "file": "ad5.png",
+    "cover": "ad5.png"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Group Call",
+    "tag": "Thumbnails",
+    "file": "ad6.jpeg",
+    "cover": "ad6.jpeg"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Back to Back",
+    "tag": "Thumbnails",
+    "file": "ad7.png",
+    "cover": "ad7.png"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Purple Haze",
+    "tag": "Thumbnails",
+    "file": "ad8.png",
+    "cover": "ad8.png"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Going Up",
+    "tag": "Thumbnails",
+    "file": "ad9.jpg",
+    "cover": "ad9.jpg"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "Over",
+    "tag": "Thumbnails",
+    "file": "ad10.png",
+    "cover": "ad10.png"
+  },
+  {
+    "name": "Akram Malki",
+    "title": "OKC Duo",
+    "tag": "Thumbnails",
+    "file": "ad11.png",
+    "cover": "ad11.png"
   }
 ];
