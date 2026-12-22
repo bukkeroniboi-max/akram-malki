@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Akram Malki — Boston video editor and designer. Watch stream intros, robotics edits and 3D motion work."><meta property="og:image" content="18.jpg"><title>Akram Malki — Motion & Design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#f8f6ef;font:16px Arial,sans-serif;--a:#ceff47}a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}button{padding:0;border:0;background:none}header,main,footer{margin:auto;width:92%;max-width:1740px}header,nav,.row,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header{padding:23px 0}nav{gap:3vw}.logo{font:bold italic 30px Arial;letter-spacing:-3px}i,a:hover,button:hover{color:var(--a)}small,nav,aside,.pill{font:12px Consolas,monospace;text-transform:uppercase;letter-spacing:1px}.pill{color:#101010;background:var(--a);padding:13px 18px;border-radius:50px}.pill:hover{background:white;color:black}h1{font-size:min(13.68vw,258px);line-height:.85;margin:3vw 0 2vw;letter-spacing:-.083em;white-space:nowrap;text-align:center}h1 span{font-weight:400;letter-spacing:-.09em}aside{padding:12px 0;color:#ccc}.hero{height:clamp(330px,48vw,740px);position:relative;isolation:isolate;background:#181818;overflow:hidden;border-radius:6px}.hero video,.hero img,.shade{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-2}.shade{z-index:-1;background:linear-gradient(transparent 45%,#000c)}.hero .row{position:absolute;bottom:7%;width:92%;left:4%}h2{font-size:clamp(32px,4.6vw,85px);letter-spacing:-.06em;margin:6px 0}.hero small{color:var(--a)}#work{padding:84px 0 26px}#filters{display:flex;flex-wrap:wrap;gap:7px}#filters button,dialog button,#pause{border:1px solid #686868;border-radius:30px;padding:10px 15px;font-size:14px}#filters .on{color:#111;background:#f4f3ec}.grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5vw 1.6vw}.card{text-align:left;min-width:0}.art{position:relative;overflow:hidden;background:#1c1c1c;aspect-ratio:16/10;border-radius:5px;display:grid;place-items:center}.art>*{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .45s}.art .portrait{object-fit:contain;background:radial-gradient(#424045,#19191b)}.card:hover img{transform:scale(1.04)}.art b{position:absolute;bottom:14px;right:14px;width:auto;height:auto;border-radius:30px;background:#111d;color:white;padding:9px 14px;font:11px monospace}.card .row{margin-top:15px;gap:5px}.card strong{font-size:clamp(19px,2vw,38px);letter-spacing:-.05em}.card small{color:#aaa}.card p{margin:5px 0;color:#bbb}footer{margin-top:100px;border-top:1px solid #444;padding:55px 0 90px}footer a{font-size:min(5.9vw,96px);letter-spacing:-.06em;color:var(--a)}dialog{border:none;color:white;background:#151515;padding:18px;border-radius:12px;width:min(1100px,96vw)}dialog::backdrop{background:#000e}#stage>*{display:block;width:100%;height:70vh;object-fit:contain;background:black;margin:14px auto}body:has(dialog[open]){overflow:hidden}
+@media(max-width:690px){.grid{grid-template-columns:1fr;gap:36px}nav,aside,small{font-size:10px}header{padding:14px 0}.hero .row{gap:8px}.hero .pill,#pause{padding:10px;font-size:11px}#work{padding-top:48px}.hero video{object-position:60% center}#filters button{font-size:12px;padding:8px}dialog .row{gap:5px}}
+dialog{max-height:96dvh}#stage>*{height:min(68vh,calc(100dvh - 182px))}#direct{color:var(--a);font-size:14px}.art b{letter-spacing:1px}.hero{background:#110a1d url(18.jpg) center/cover}.hero .shade{background:linear-gradient(transparent 40%,#000e)}@media(max-width:570px){dialog button,#direct{font-size:12px;padding:7px}dialog{padding:10px}#caption{width:100%}#stage>*{height:58dvh}header nav{gap:9px}h1{font-size:13.1vw}.hero .row{align-items:flex-start;flex-direction:column}} </style><header><a class="logo" href="#">AM<i>✳</i></a><nav><a href="https://www.instagram.com/44akramm/" target="_blank" rel="noopener">@44akramm</a><a href="#work">Work ↓</a><a href="#contact" class="pill">Commissions ↗</a></nav></header>
+<main><h1>AKRAM <span>MALKI</span></h1><aside><span>Video editor &amp; designer</span><span>Boston, MA &nbsp; <i>✳</i> &nbsp; Portfolio 2026</span></aside>
+<section class="hero" id="hero"><div class="shade"></div><div class="row"><div><small id="sub"></small><h2 id="featured"></h2></div><nav><button id="pause">Pause</button><button class="pill" id="watch">Play film ↗</button></nav></div></section>
+<div class="row" id="work"><h2>Selected work<i>.</i></h2><div id="filters"></div></div><section class="grid" id="grid"></section></main>
+<footer id="contact"><small>Editing / Stream visuals / Design &nbsp; ✳ &nbsp; Commission inquiries</small><a href="mailto:akramm.malki@gmail.com">akramm.malki@gmail.com ↗</a></footer>
+<dialog id="viewer"><div class="row"><strong id="caption"></strong><a id="insta" target="_blank" rel="noopener" href="https://www.instagram.com/44akramm/reel/DdCWMb9TBaV/">Instagram original ↗</a><button id="dismiss">Close ×</button></div><div id="stage"></div><div class="row"><a id="direct" target="_blank" rel="noopener">Open MP4 ↗</a><button id="prev">← Previous</button><small id="count"></small><button id="next">Next →</button></div></dialog>
+<script src="data.js"></script><script>
+const $=id=>document.getElementById(id),all=window.work,video=x=>/\.(mp4|webm|m4v)$/i.test(x.file),make=(tag,txt='')=>{let e=document.createElement(tag);e.textContent=txt;return e}
+let list=all,pos=0,film,resume=false
+function media(x,thumb=false){
+ const v=video(x)&&!(thumb&&x.cover),el=make(v?'video':'img')
+ if(v){el.playsInline=true;el.preload='metadata';if(x.cover)el.poster=x.cover}
+ else el.alt=x.name+' — '+x.title
+ el.src=thumb&&x.cover?x.cover:x.file+(thumb&&v?'#t=0.3':'')
+ return el
+}
+function show(idx){
+ pos=(idx+list.length)%list.length
+ let x=list[pos],el=media(x);document.getElementById('insta').hidden=x.file!=='2.mp4'
+ $('direct').href=x.file;$('direct').hidden=!video(x);if(!$('viewer').open){resume=film&&film.paused===false;if(resume)film.pause();$('viewer').showModal()}
+ $('caption').textContent=x.name+' / '+x.title;$('count').textContent=(pos+1)+' / '+list.length
+ $('stage').replaceChildren(el);if(video(x)){el.controls=true;el.onerror=()=>{$('caption').textContent='Playback unavailable. Try Open MP4 below.'};el.play().catch(()=>{})}
+}
+$('dismiss').onclick=()=>$('viewer').close()
+$('viewer').onclose=()=>{$('stage').replaceChildren();if(resume)film.play().catch(()=>{})}
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+$('viewer').onkeydown=e=>{if(e.target.tagName!=='VIDEO'){if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}}
+function filter(tag){
+ list=all.filter(x=>!tag||x.tag===tag||(tag==='Videos'&&video(x)));$('grid').replaceChildren()
+ for(let b of $('filters').children)b.className=b.textContent===(tag||'All')?'on':''
+ list.forEach((x,i)=>{
+ let b=make('button'),art=make('div'),img=media(x,true),r=make('div')
+ b.className='card';art.className='art';r.className='row'
+ if(img.tagName==='IMG'){if(x.tag==='Flyers'||x.tag==='Robotics')img.className='portrait';img.loading='lazy'}
+ art.append(img,make('b',video(x)?'▶ PLAY  '+({'18.mp4':'4:49','2.mp4':'0:46','3.mp4':'0:14','4.mp4':'0:13','5.mp4':'0:10','16.mp4':'0:03'}[x.file]||''):'↗ VIEW'));r.append(make('strong',x.name),make('small',x.tag))
+ b.append(art,r,make('p',x.title));b.onclick=()=>show(i);$('grid').append(b)
+ })
+}
+for(let tag of ['','Videos',...new Set(all.map(x=>x.tag))]){let b=make('button',tag||'All');b.onclick=()=>filter(tag);$('filters').append(b)}
+filter('')
+if(all.length){
+ let x=all[0];film=media(x.file==='18.mp4'?{...x,file:'preview.mp4'}:x);$('hero').prepend(film);$('sub').textContent='Featured / '+x.title;$('featured').textContent=x.name
+ $('watch').onclick=()=>{filter('');show(0)}
+ if(video(x)){
+ film.muted=true;film.loop=true;let pause=$('pause');pause.textContent='Play preview'
+ film.onplay=()=>pause.textContent='Pause';film.onpause=()=>pause.textContent='Play preview'
+ pause.onclick=()=>film.paused?film.play():film.pause()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){film.play().catch(()=>{})}
+ }else{$('pause').hidden=true;$('watch').textContent='View ↗'}
+}else $('hero').hidden=true
+</script></html>
+
