@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' blob:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Studio / Akram Malki</title><style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5% 80px;max-width:1280px;color:#f7f6f0;background:#101010;font:16px/1.5 Arial,sans-serif;--lime:#ceff47;--line:#363636}
+header,.bar,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar,.row{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{font:bold italic 28px Arial;letter-spacing:-2px}i,small,a:hover{color:var(--lime)}small{font:12px monospace;text-transform:uppercase;letter-spacing:1.5px}a{color:inherit;text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(38px,6vw,80px);letter-spacing:-.07em;line-height:1;margin:16px 0}h2{font-size:24px;letter-spacing:-.04em}p,li,label{color:#bbb}li{margin:10px 0}ol{padding-left:20px}b{color:white}button,.btn,input{font:inherit;color:inherit;background:#252525;border:1px solid #424242;border-radius:8px;padding:11px 15px}
+button,.btn{cursor:pointer;text-decoration:none;font-size:14px;font-weight:bold;display:inline-block}button:hover,.btn:hover{border-color:var(--lime);color:var(--lime)}button:disabled{opacity:.4;cursor:default}.primary,.primary:hover{background:var(--lime);color:#131313;border-color:transparent}input{background:#101010;width:100%;margin-top:4px;color:white;min-width:0}input:focus{outline:2px solid var(--lime)}label{font-size:13px;flex:1;min-width:115px}
+#login{max-width:650px;margin:7vh auto}form,.panel,article{padding:22px;border-radius:14px;background:#1b1b1b;border:1px solid var(--line);margin:15px 0}form button{margin-top:15px;width:100%}details{margin:20px 0}summary{cursor:pointer;color:var(--lime)}#note{color:var(--lime);font-size:14px;overflow-wrap:anywhere}#note.error,#err,.remove{color:#ffa397}#err{margin-top:10px}
+.bar{position:sticky;top:0;z-index:1;padding:15px 0;background:#101010f7;border-bottom:1px solid var(--line)}#note{flex:1;min-width:160px}.zone{padding:28px;text-align:center;border:1px dashed #686868;border-radius:12px;cursor:pointer;margin:18px 0}.zone.over,.zone:hover{background:#212518;border-color:var(--lime)}.zone p,.hint{font-size:14px;margin-top:6px}
+article{display:grid;grid-template-columns:190px 1fr;gap:20px}article img,article video{width:100%;height:140px;object-fit:contain;border-radius:8px;background:#090909}.fields{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.tools button{padding:7px 12px;font-size:13px}.tools{gap:6px}.grip{cursor:grab}.target{border-top:3px solid var(--lime)}[hidden]{display:none!important}
+@media(max-width:700px){article{grid-template-columns:1fr;gap:8px}article img,article video{height:180px}.fields label{min-width:145px}.bar{gap:6px}.bar button{padding:9px;font-size:13px}.bar #note{width:100%;flex:auto}form,.panel,article{padding:15px}}
+</style></head><body>
+<header><div class="logo">AM<i>✳</i> &nbsp; <small>Studio</small></div><div class="tools"><a href="./" target="_blank" rel="noopener">View portfolio ↗</a><button id="logout" hidden>Sign out</button></div></header>
+<section id="login"><small>Owner access</small><h1>Portfolio studio<i>.</i></h1><p>Manage projects, change your featured work and publish to the same link.</p>
+<details open><summary>First time? Connect GitHub</summary><ol>
+<li><a class="btn" id="setup" target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=Akram%20Portfolio%20Studio&amp;target_name=bukkeroniboi-max&amp;expires_in=90&amp;contents=write">Open GitHub setup ↗</a> &nbsp; Sign in as <b>bukkeroniboi-max</b>.</li>
+<li>Choose <b>Only select repositories</b> and select <b>akram-malki</b> only. Confirm <b>Contents · Read and write</b>. Leave other optional permissions off.</li>
+<li>Generate the token and save it in your password manager. Paste it below whenever you edit. Keep it private. Anyone with this key can change the site.</li></ol></details>
+<form id="auth"><label>Fine-grained GitHub token<input type="password" required id="key" autocomplete="off" spellcheck="false" placeholder="github_pat_…" autocapitalize="none"></label><button class="primary" id="connect">Connect to GitHub →</button><p role="alert" id="err"></p></form>
+<p class="hint">Your token goes directly to GitHub. This page keeps it in memory until you sign out, refresh or close the tab.</p></section>
+<main id="editor" hidden><div class="bar"><div id="note" role="status"></div><button id="undo">Undo</button><button id="publish" class="primary">Publish changes ↗</button></div>
+<div id="body"><h1>Selected work<i>.</i></h1><details class="panel"><summary>Contact &amp; Instagram</summary><div class="fields"><label>Commission email<input id="email" type="email" required maxlength="180"></label><label>Instagram handle<input id="ig" maxlength="31" required></label></div></details>
+<div id="drop" class="zone" tabindex="0" role="button"><b>＋ Add projects</b><p>Drop files here or click to browse. MP4, WebM, JPG, PNG, GIF or WebP up to 50 MB each.</p></div>
+<input hidden type="file" id="files" multiple accept=".mp4,.webm,.jpg,.jpeg,.png,.gif,.webp">
+<div class="row"><h2 id="total"></h2><small>First project is featured</small></div><p class="hint">Drag a project by its number or use the arrows. Changes stay in this tab until you publish.</p>
+<section id="list"></section><datalist id="tags"></datalist></div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),repo='/repos/bukkeroniboi-max/akram-malki',owner='bukkeroniboi-max',api='https://api.github.com'
+let token='',base='',state,historyList=[],pending=new Map(),original,dirty=false,busy=false,drag=null
+const clone=x=>structuredClone(x),isVideo=f=>/\.(mp4|webm)$/i.test(f),valid=f=>/^[a-z0-9_-]+\.(mp4|webm|jpg|jpeg|png|gif|webp)$/i.test(f)
+const defaults={email:'akramm.malki@gmail.com',ig:'44akramm'}
+function status(t,bad=false){$('note').textContent=t;$('note').className=bad?'error':''}
+async function request(path,body,method=body?'POST':'GET'){
+ const response=await fetch(api+path,{method,cache:'no-store',redirect:'error',credentials:'omit',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+ if(!response.ok){let msg=({401:'GitHub rejected this token. Check it or generate a new one.',403:'Check that this token has Contents read and write for akram-malki. GitHub may also be rate limiting requests.',404:'Check that the token includes the akram-malki repository.',409:'The site changed. Refresh before editing again.',422:'GitHub declined this change. Check for newer changes before retrying.',413:'This upload is too large. Try a smaller file.'})[response.status];throw Error(msg||'GitHub returned '+response.status+'. Please retry.')}
+ return response.json()
+}
+async function head(){return (await request(repo+'/git/ref/heads/main')).object.sha}
+function parse(raw){
+ let catalog=JSON.parse(raw.trim().replace(/^window\.work\s*=\s*/,'').replace(/;$/,''))
+ let data=Array.isArray(catalog)?{work:catalog,profile:{...defaults}}:catalog
+ if(!Array.isArray(data.work)||!data.work.every(x=>valid(x.file)&&(!x.cover||valid(x.cover))))throw Error('Check the catalog format before editing.')
+ return data
+}
+$('auth').onsubmit=async e=>{
+ e.preventDefault();$('err').textContent='';$('connect').disabled=true;token=$('key').value.trim();$('key').value=''
+ try{
+ if(window.top!==window.self||location.origin!=='https://bukkeroniboi-max.github.io')throw Error('Open the editor directly on your live site.')
+ if(!/^github_pat_[a-zA-Z0-9_]+$/.test(token))throw Error('Use a fine-grained token from GitHub setup above.')
+ const user=await request('/user')
+ if(user.login!==owner)throw Error('Only the portfolio owner can connect.')
+ const info=await request(repo)
+ if(info.owner.id!==user.id||!info.permissions?.push)throw Error('The account needs write access to this portfolio.')
+ base=await head()
+ const db=await request(repo+'/contents/data.js?ref='+base)
+ state=parse(new TextDecoder().decode(Uint8Array.from(atob(db.content),c=>c.charCodeAt(0))))
+ original=clone(state);draw();$('login').hidden=true;$('editor').hidden=$('logout').hidden=false;status('Connected as '+owner)
+ }catch(err){token='';$('err').textContent=err.message}
+ finally{$('connect').disabled=false}
+}
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}}
+$('logout').onclick=()=>{if(!dirty||confirm('Discard unsaved edits and sign out?')){token='';dirty=false;location.reload()}}
+function changed(){dirty=true;$('undo').disabled=!historyList.length;$('publish').disabled=false;status('Unpublished changes')}
+function remember(){historyList.push(clone(state));if(historyList.length>60)historyList.shift()}
+function edit(fn){remember();fn();changed();draw()}
+$('undo').onclick=()=>{if(historyList.length){state=historyList.pop();changed();draw()}}
+function watch(input,set){let started=false;input.oninput=()=>{if(!started){remember();started=true}set(input.value);changed()};input.onblur=()=>started=false}
+const el=(tag,t='')=>{let a=document.createElement(tag);a.textContent=t;return a}
+function move(i,j){if(i!==j)edit(()=>state.work.splice(j,0,state.work.splice(i,1)[0]))}
+function attach(file){
+ let ext=file.name.split('.').pop().toLowerCase(),key='work-'+crypto.randomUUID()+'.'+ext
+ if(!valid(key)||file.size>50000000||!file.size)throw Error('Choose a supported, nonempty file under 50 MB.')
+ pending.set(key,{file,url:URL.createObjectURL(file)});return key
+}
+function add(files){
+ try{let entries=Array.from(files,f=>({file:attach(f),name:'',title:f.name.replace(/\.[^.]+$/,''),tag:/\.(mp4|webm)$/i.test(f.name)?'Motion':'Design',cover:''}))
+ if(entries.length){edit(()=>state.work.unshift(...entries));$('list').querySelector('input').focus()}}
+ catch(e){status(e.message,true)}
+}
+$('drop').onclick=()=>$('files').click()
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}}
+$('files').onchange=e=>{add(e.target.files);e.target.value=''}
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>e.preventDefault()
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');add(e.dataTransfer.files)}
+function draw(){
+ $('email').value=state.profile.email;$('ig').value=state.profile.ig
+ watch($('email'),v=>state.profile.email=v);watch($('ig'),v=>state.profile.ig=v)
+ $('undo').disabled=!historyList.length;$('publish').disabled=!dirty
+ $('total').textContent=state.work.length+' projects'
+ $('tags').replaceChildren(...[...new Set(state.work.map(x=>x.tag))].map(t=>new Option(t,t)))
+ $('list').replaceChildren()
+ state.work.forEach((x,i)=>{
+ let a=el('article'),info=el('div'),grip=el('small',i?'⠿  '+String(i+1).padStart(2,'0'):'⠿  ★ Featured'),fields=el('div'),tools=el('div')
+ grip.className='grip';grip.draggable=true;grip.ondragstart=e=>{drag=i;e.dataTransfer.setData('text/plain',String(i))};grip.ondragend=()=>{drag=null;document.querySelectorAll('.target').forEach(a=>a.classList.remove('target'))}
+ a.ondragover=e=>{if(drag!==null){e.preventDefault();a.classList.add('target')}};a.ondragleave=()=>a.classList.remove('target')
+ a.ondrop=e=>{e.preventDefault();a.classList.remove('target');if(drag!==null){let from=drag;drag=null;move(from,i)}}
+ let media=el(isVideo(x.file)?'video':'img');media.src=pending.get(x.file)?.url||x.file;media.draggable=false
+ if(isVideo(x.file)){media.controls=true;media.preload='metadata';media.playsInline=true;if(x.cover)media.poster=pending.get(x.cover)?.url||x.cover}else media.alt=x.title
+ fields.className='fields';tools.className='tools'
+ for(let [key,title] of [['name','Client / creator'],['title','Project title'],['tag','Category']]){
+ let label=el('label',title),inp=el('input');inp.value=x[key];inp.required=true;inp.maxLength=90;inp.placeholder=title;if(key==='tag')inp.setAttribute('list','tags');watch(inp,v=>x[key]=v);label.append(inp);fields.append(label)}
+ function btn(t,fn,off=false){let b=el('button',t);b.onclick=fn;b.disabled=off;tools.append(b);return b}
+ btn('↑',()=>move(i,i-1),i===0).ariaLabel='Move up';btn('↓',()=>move(i,i+1),i===state.work.length-1).ariaLabel='Move down'
+ btn('Feature',()=>move(i,0),!i)
+ function replace(cover){let picker=el('input');picker.type='file';picker.accept=cover?'.jpg,.jpeg,.webp,.png':$('files').accept;picker.onchange=()=>{try{let file=picker.files[0];if(!file)return;let key=attach(file);if(cover&&isVideo(key))throw Error('Pick a still image.');edit(()=>{if(cover)x.cover=key;else{x.file=key;x.cover=''}})}catch(e){status(e.message,true)}};picker.click()}
+ btn('Replace',()=>replace(false));if(isVideo(x.file))btn('Change cover',()=>replace(true))
+ btn('Remove',()=>{if(confirm('Remove '+x.title+' from the portfolio? You can undo before publishing.'))edit(()=>state.work.splice(i,1))}).className='remove'
+ info.append(grip,fields,tools);a.append(media,info);$('list').append(a)
+ })
+}
+async function blobFor(key){
+ let entry=pending.get(key)
+ if(entry.sha)return entry.sha
+ let content=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('Could not read this file. Select it again.'));r.readAsDataURL(entry.file)})
+ entry.sha=(await request(repo+'/git/blobs',{content,encoding:'base64'})).sha
+ return entry.sha
+}
+function keys(data){let result=new Set(data.work.flatMap(x=>[x.file,x.cover]).filter(Boolean));if(result.has('18.mp4'))result.add('preview.mp4');return result}
+function lock(v){busy=v;$('body').inert=v;$('publish').disabled=v||!dirty;$('undo').disabled=v||!historyList.length;$('logout').disabled=v}
+$('publish').onclick=async()=>{
+ if(!token||busy||!dirty)return
+ let next=clone(state)
+ next.profile.email=next.profile.email.trim();next.profile.ig=next.profile.ig.trim().replace(/^@/,'')
+ if(!$('email').checkValidity()||!/^[-a-z0-9._+]+@[-a-z0-9.]+\.[a-z]{2,}$/i.test(next.profile.email)||!/^[a-z0-9_.]{1,30}$/i.test(next.profile.ig)){document.querySelector('#body details').open=true;status('Check the email and Instagram handle.',true);return}
+ for(let [i,x] of next.work.entries()){
+ for(let k of ['name','title','tag'])x[k]=x[k].trim()
+ if(!x.name||!x.title||!x.tag||/^(all|videos)$/i.test(x.tag)){status('Check project '+(i+1)+'. Fill all fields and choose a category other than All or Videos.',true);$('list').children[i].scrollIntoView({block:'center'});return}
+ }
+ let active=keys(next),added=[...active].filter(k=>pending.has(k)),removed=[...keys(original)].filter(k=>!active.has(k))
+ if(!confirm('Publish '+next.work.length+' projects to your public site? '+added.length+' new files will go online. '+removed.length+' unused files will leave the live folder. Earlier versions remain in public Git history.'))return
+ lock(true)
+ try{
+ status('Checking for newer edits…')
+ if(await head()!==base)throw Error('Another edit is live. Refresh to load it before making changes.')
+ const parent=await request(repo+'/git/commits/'+base)
+ let tree=[],item=(path,sha)=>({path,mode:'100644',type:'blob',sha})
+ for(let [index,key] of added.entries()){status('Uploading '+(index+1)+' of '+added.length+'…');tree.push(item(key,await blobFor(key)))}
+ for(let key of removed)tree.push(item(key,null))
+ tree.push({path:'data.js',mode:'100644',type:'blob',content:'window.work = '+JSON.stringify(next,null,2)+';\n'})
+ status('Publishing the new version…')
+ let result=await request(repo+'/git/trees',{base_tree:parent.tree.sha,tree})
+ if(result.sha!==parent.tree.sha){
+ let commit=await request(repo+'/git/commits',{message:'Update portfolio from Studio',tree:result.sha,parents:[base]})
+ await request(repo+'/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH')
+ base=commit.sha
+ }
+ state=next;original=clone(next);dirty=false;historyList=[];draw();status('Saved to GitHub. Allow a few minutes for Pages to update.')
+ }catch(e){status(e.message,true)}
+ finally{lock(false)}
+}
+
+</script></body></html>
